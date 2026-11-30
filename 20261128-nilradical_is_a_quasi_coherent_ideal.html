@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>nilradical is a quasi-coherent ideal</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-d93e65e7-bf96-4378-a794-182bcbd0424f"></span><h1 class="title">nilradical is a quasi-coherent ideal</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $\mathcal{O}_{X}$ be the <a href="20260715-category_of_quasi_coherent_algebras_over_an_algebraic_functor.html#ID-8c05ef13-3e74-40f5-b491-e455f46e04f3">quasi-coherent algebra</a> of a <a href="20260612-scheme.html#ID-3297bf08-2100-4b5f-a1a1-af6ce3afde87">scheme</a>
+Then there exists a quasi-coherent ideal $\mathcal{N}_{X} \subseteq \mathcal{O}_{X}$ with the property that $\mathcal{N}_{X,x} = \mathcal{N}_{\mathcal{O}_{X,x}}$.
+</p>
+
+<h2 id="proof">Proof</h2>
+
+<h3 id="sheaf-of-modules">sheaf of modules</h3>
+<p>
+Let $\mathcal{N}_{X}(U)^{\mathrm{pre}} = \{x \in \mathcal{O}_{X}(U) \vert x \textrm{ nilpotent}\}$, which is clearly a subpresheaf.
+Then the shaefification $\mathcal{N}_{X}(U)^{#} \subseteq \mathcal{O}_{X}$ is still a sub(pre-)sheaf, since <a href="20240208-sheafification_functor_as_exact_functor.html#ID-4315a8a1-7e5b-4921-b6f9-1168861cc79f">sheafification is left exact</a>.
+it also inherits the $\mathcal{O}_{X}$ module structure, since sheafification and the inclusions induce functors on module categories (by laxness).
+</p>
+
+
+<h3 id="stalkwise-iso">stalkwise iso</h3>
+<p>
+We need to show that it induces - on stalks - an isomorphism $\mathcal{N}_{X,x} \simeq \mathcal{N}_{\mathcal{O}_{X,x}}$.
+For this we can compute the stalks of $\mathcal{N}_{X}(U)^{\mathrm{pre}}$: here $(\mathcal{N}_{X}(U)^{\mathrm{pre}})_x \subseteq \mathcal{N}_{\mathcal{O}_{X,x}}$ since taking stalks is an exact functor.
+Moreover, we can represent any nilpotent element $x \in \mathcal{O}_{X,x}$ by an element $x \in \mathcal{O}_{x}(U)$ and restricting further to $U'$ with $x^n = 0 \in \mathcal{O}_{X}(U')$ shows that we can represent any element in $\mathcal{O}_{X,x}$ by some $x \in \mathcal{N}_{X}^{\mathrm{pre}}(U')$.
+</p>
+
+
+
+<h3 id="quasi-coherent">quasi-coherent</h3>
+<p>
+follows from:
+</p>
+<ul>
+<li><a href="20261120-equivalent_characterization_of_quasi_coherent_ox_modules.html#ID-333ab3fc-6a8f-40d2-8065-acfa7d7120e2">equivalent characterization of quasi-coherent Ox modules over a scheme</a>   </li>
+</ul>
+<p>
+Choose an affine open covering $\mathrm{Spec}(A_i)$ of $\mathcal{O}_{X}$.
+Then <a href="20261128-sheafification_and_restriction_in_general_dont_commute.html#ID-8c063312-29fb-429d-8283-3e847257ba70">sheafification and restriction commute for an open subspace</a> shows that $(\mathcal{N}_{X})_{\vert \mathrm{Spec}(A_i)}^{\mathrm{pre}} = \mathcal{N}_{\mathrm{Spec}(A_i)}^{\mathrm{pre}}$.
+Moreover, we claim that $\mathcal{N}_{\mathrm{Spec}(A_i)}^{\mathrm{pre}}$ is <a href="20241206-equivalent_objects_in_an_infinity_category.html#ID-cbb1ac2c-2755-4d4a-9a75-56978060b40f">equivalent</a> to $\tilde{\mathcal{N}_{A_i}}$:
+</p>
+
+<p>
+For this, we can identify $\tilde{\mathcal{N}_{A_i}}$ and $\mathcal{N}_{\mathrm{Spec}(A_i)}^{\mathrm{pre}}$ as submodule of $\mathcal{O}_{\mathrm{Spec}(A_i)}$, where the stalks agree (cf. <a href="20261128-equal_subobjects_of_sheaves_and_equal_stalks.html#ID-51a58f00-0df2-496c-bcea-94ca1251355b">equal subobjects of sheaves and equal stalks</a>).
+here the stalks of $\tilde{\mathcal{N}_{\mathrm{Spec}(A_i)}$ are given - after <a href="20241017-coinitial_infinity_functor.html#ID-7c2e8e73-1566-48ed-a481-8ddc45412c3a">coinitial</a> approximation - by the colimit $\mathrm{colim}_{D(f) \ni x} \mathcal{N}_{A_i}_f$ and the stalks of $(\mathcal{N}_{X})_{\vert \mathrm{Spec}(A_i)}^{\mathrm{pre}}$ are also given by (after coinitial approximation) by $\mathrm{colim}_{D(f) \ni x} \mathcal{N}_{A_i}_f$
+</p>
+
+
+
+<h2 id="todo">todo:</h2>
+
+
+
+</div>
+</body>
+</html>

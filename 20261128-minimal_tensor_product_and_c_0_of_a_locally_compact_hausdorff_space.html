@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>minimal tensor product and C_0 of a locally compact hausdorff space</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-5414d2b0-6e08-40e3-8c08-0263fbcf6eab"></span><h1 class="title">minimal tensor product and C_0 of a locally compact hausdorff space</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $X$ be a <a href="20251019-category_lch.html#ID-73423fb7-00b0-4acb-ad24-eecaac7af4f7">locally compact, hausdorff</a> space and $B$ a <a href="20261022-c_star_algebra.html#ID-6d7e5583-c3c1-4165-b589-78e1d42c0420">C star algebra</a>
+Then the map
+</p>
+
+<div class="math-block">\begin{align*}
+C_0(X) \otimes^{\mathrm{alg}} B \rightarrow C_0(X,B)
+f \otimes b \rightarrow (x \mapsto f(x) b)
+\end{align*}</div>
+<p>
+induces an <a href="20220817230532-isomorphismus_kategorientheorie.html#ID-8f539991-82c2-4cb3-a303-965a60282db5">isomorphism</a>  $C_0(X) \otimes_{\mathrm{min}} B \cong C_0(X,B)$.
+</p>
+
+<h2 id="proof">Proof</h2>
+<p>
+<a href="20251019-c_0_of_a_locally_compact_hausdorff_space_is_a_c_star_algebra.html#ID-8119b7d8-216c-41ed-a454-f396798a4a46">C_0 of a locally compact hausdorff space is a C-star algebra</a>  (sheet 2, Ex1) shows that there exists an isometric inclusion
+</p>
+
+<div class="math-block">\begin{align*}
+\iota_{X} C_0(X) \hookrightarrow \mathbb{B}(l^2(X))
+\end{align*}</div>
+
+<p>
+Let $\iota_{B}: B \hookrightarrow \mathbb{B}(H)$ be realized as closed subalgebar.
+Then consider the map
+</p>
+
+<div class="math-block">\begin{align*}
+\iota_{X \otimes B}: C_0(X) \otimes B \rightarrow&amp; B(l^2(X) \otimes H) \\
+f \otimes b \mapsto&amp; (e_i \otimes b) \mapsto f(e_i) \otimes b \cdot h))
+\end{align*}</div>
+
+<p>
+it is isometric by <a href="20261129-minimal_tensor_product_and_tensor_product_of_representations.html#ID-1ed18b70-bff1-4013-8c26-6fe6ddf48e16">minimal tensor product and tensor product of representations</a>.
+</p>
+
+<p>
+Similarly, we have
+</p>
+
+<div class="math-block">\begin{align*}
+\iota: C_0(X,B) \rightarrow&amp; \mathbb{B}(l^2(X) \otimes H) \\
+(f: X \rightarrow B) \mapsto&amp; (((\sum \alpha_i x_i) \otimes h) \mapsto \sum \alpha_i x_i \otimes f(x_i) \cdot h)
+\end{align*}</div>
+
+<p>
+We claim that this map is an injective $C^*$ homomorphism:
+</p>
+
+<p>
+For $f \in C_0(X,B)$ with $f(x) \neq 0$, choose an $h$ such that $f(x) \cdot h \neq 0$, which exists since $B \hookrightarrow \mathbb{B}(H)$ is faithful.
+Then $\iota(f)(x \otimes h) = x \otimes f(x) \cdot h$ is nonzero.
+</p>
+
+<p>
+Furthermore
+</p>
+
+<div class="math-block">\begin{align*}
+f \cdot g \mapsto&amp; (((\sum \alpha_i x_i) \otimes h) \mapsto \sum \alpha_i x_i \otimes f(x_i) \cdot g(x_i) b)  \\
+=&amp; \iota(f) \circ \iota(g) 
+\end{align*}</div>
+
+<p>
+Moreover, $\iota(f)^* = ((\sum \alpha_i x_i) \otimes h) \mapsto \sum \alpha_i x_i \otimes f(x_i)^* b$.
+</p>
+
+<p>
+Remark: In fact, one way to see this would be the following: $\iota$ is a bounded function by $1$.
+This is an extension of $C_0(X) \otimes^{\mathrm{alg}} B \rightarrow B(l^2(X) \otimes H)$ where we will show later, that (under identification as subspace of $\mathbb{B}(l^2(X) \otimes H)$) that the image of $C_0(X) \otimes^{\mathrm{alg}} B$ is dense.
+Hence the star preservation is true on a dense closed subspace (this subspace is cut out by continuous equations).
+</p>
+
+<p>
+We want to show that the image of $C_0(X) \otimes^{\mathrm{alg}} B$ is contained in the image of $C_0(X,B)$ and dense.
+So let $f \otimes b$ be an elementary tensor, which generates $C_0(X) \otimes^{\mathrm{alg}} B$.
+Then $\iota_{X \otimes B}(f \otimes b) = \iota(f \cdot b)$ for the $C_0$ function $f \cdot b$ (multiplication with $b$ has bounded norm by submultiplicativity, hence preserves $C_0$ functions - or use that $C_0$ functions are a two sided closed ideal).
+</p>
+
+<p>
+Now let $f: X \rightarrow B$ be a $C_0$ function.
+We need to find some element $\sum_{i=1}^n \rho_i \otimes b_i$ such that $\| \iota(f} - \iota_{X \otimes B}(\sum_{i=1}^n \rho_i \otimes b_i) \| \leq \varepsilon$.
+</p>
+
+
+<p>
+Then choose a compact $Y$ such that $\| f_{\vert X \setminus Y} \| &lt; \frac{\varepsilon}{2}$ and let $(f^{-1}[B_{\frac{\varepsilon}{2}}(f(y))])_{y \in Y}$ is an open cover of $Y$.
+Choose a finite subcover $U_{y_1},...,U_{y_n}$ of $Y$ and choose a partition of unity subordinate $\rho_{y_i}$ to $U_{y_i}$ (or continuous cutoff functions).
+</p>
+
+<p>
+Then consider $\sum \rho_{y_i} \otimes f(y_i)$ as such choice:
+For any $y \in Y$ we can estimate
+</p>
+
+<div class="math-block">\begin{align*}
+\| f(y) - \sum \rho_{y_i}(y) f(y_i) \| &lt;&amp;
+    \begin{cases}
+    \frac{\varepsilon}{2} + \frac{\varepsilon}{2} &amp; \mbox{if } y \not\in Y_0 \\
+    \frac{\varepsilon}{2} + \frac{\varepsilon}{2}  &amp; \mbox{if } y \in Y_0 \\ 
+    \end{cases}
+\end{align*}</div>
+<p>
+the first follows from $\| f(y) \| &lt; \frac{\varepsilon}{2}$ and $\rho_{y_i}(y)(y) \geq 0$ if and only if $f(y_i) - f(y) &lt; \varepsilon$.
+The second follows from spiltting $f(y) - \sum \rho_{y_i}(y) f(y_i)$ in $\sum \rho_{y_i}(y) (f(y) - f(y_i))$ and applying the triangle inequality.
+</p>
+
+
+<p>
+Moreover, comparing universal properties shows that the canonical map
+</p>
+
+<div class="equation-container"><pre class="render-failed">\begin{displaymath}
+\begin{tikzcd}
+C_0(X) \otimes B \arrow[]{rd}{} \dar &amp; \\
+&amp; \mathbb{B}(l^2(X) \otimes H) \\
+C_0(X,B) \arrow[]{ru}{}&amp; 
+\end{tikzcd}
+\end{displaymath}</pre></div>
+<p>
+commutes for the canonical map, which identifies both $C_0(X) \otimes_{\mathrm{min}} B$ and $C_0(X,B)$ as same closed subalgebra.
+hence the canonical map is an isomorphism.
+</p>
+
+
+</div>
+</body>
+</html>
