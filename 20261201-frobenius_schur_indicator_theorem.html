@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>frobenius schur indicator theorem</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-5d5f09b0-5aee-4b92-92bb-f233f7793495"></span><h1 class="title">frobenius schur indicator theorem</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $G$ be a <a href="20211227215929-endliche_menge.html#ID-53523a13-c374-4332-a2d9-c49f03558e4d">finite</a> <a href="20220723085230-gruppe_mathe.html#ID-b6023bc8-458a-44e4-982a-6623378f4b4f">group</a> .
+Then the number of <a href="20250128-involution.html#ID-8e7a40a5-6d87-4f12-9e79-882aa5cf186a">involutions</a> (in $\mathrm{BG}$, i.e. the elemnets of order $\leq 2$) is equal to the sum over all simple representations $\mathrm{dim}(V) \mathrm{FS}(V)$
+</p>
+
+
+<div class="math-block">\begin{align*}
+\vert \{ g\}n G \vert g^2 = e\} \vert = \sum_{V \textrm{ real}} \mathrm{dim}(V) - \sum_{V \textrm{ complex}} \mathrm{dim}(V) 
+\end{align*}</div>
+
+<h2 id="proof">Proof</h2>
+<p>
+Let $V$ be any vector space and let $A: V \rightarrow V$ be $\mathbb{C}$ linear.
+Triangularize $A$ over $\mathbb{C}$ with eigenvalues $\lambda_1,...,\lambda_n$ and use this as a basis of $V$ to induce a basis of $S^2 V$ and $\Lambda^2 V$.
+Then
+</p>
+
+<div class="math-block">\begin{align*}
+\mathrm{tr}(A) =&amp; \sum_{i} \lambda_i \\
+\mathrm{tr}(A \otimes A)_{\vert S^2 V} =&amp;  \sum_{i \leq j}\lambda_i \lambda_j \\
+\mathrm{tr}(A \otimes A)_{\vert \Lambda^2 V} =&amp;  \sum_{i &lt; j}\lambda_i \lambda_j \\
+\end{align*}</div>
+
+<p>
+So $\mathrm{Tr}(A \otimes A)_{S^2 V} - \mathrm{Tr}(A \otimes A)_{\Lambda V} = \sum_{i} \lambda_i^2 = \mathrm{Tr}(A^2)$.
+</p>
+
+<p>
+So if $V$ is a \(G\)-representation, then
+</p>
+
+<div class="math-block">\begin{align*}
+\chi_{S^2V}(g) - \chi_{\Lambda V)g) = \chi_{V}(g^2)
+\end{align*}</div>
+
+<p>
+Now averaging this identity over $g$. Define $P: \frac{1}{\vert G \vert} \sum_{g \in G} g$ and compute
+</p>
+
+<div class="math-block">\begin{align*}
+\frac{1}{\vert G \vert} \sum_{g \in G} \chi_{v}(g^2) = \chi_{S^2 V}(P) - \chi_{\Lambda^2 V}(P)
+\end{align*}</div>
+
+<p>
+But for any $G$ representation $V$, $P: V \rightarrow V$ is a projection onto the invariants.
+</p>
+
+<p>
+So $\chi_{V}(P) = \mathrm{dim}(V^G}$.
+</p>
+
+<p>
+So mm
+</p>
+
+
+
+<div class="math-block">\begin{align*}
+\frac{1}{\vert G \vert} \sum_{g \in G} \chi_{v}(g^2) =&amp; \chi_{S^2 V}(P) - \chi_{\Lambda^2 V}(P) \\
+=&amp; \mathrm{dim}((S^2 )^G) - \mathrm{dim}((\Lambda^2 V)^G)
+\end{align*}</div>
+
+<p>
+Now asume that $V$ is simple.
+</p>
+
+<p>
+Then consider the isomorphism
+</p>
+
+<div class="math-block">\begin{align*}
+V \otimes V \rightarrow&amp; (V^* \otimes V^*)^* \\
+v \otimes w \mapsto&amp; (f \otimes h \mapsto f(v) h(w))
+\end{align*}</div>
+<p>
+which is \(G\)-equivariant.
+Hence $V \otimes V$ is \(G\)-equivariantly isomorphic to $bilienar forms on $V^*$
+</p>
+
+<p>
+Moreover, $S^2 V$ and $\Lambda^2 V$ correspond to symmetric and skew-symmetric bilinear forms.
+</p>
+
+<p>
+but then $\mathrm{dim}((S^2 V)^G) - \mathrm{dim}((\Lambda^2 V)^G)$ precisely equals the $\mathrm{FS}(V^*) = \mathrm{FS}(V)$.
+</p>
+
+
+<p>
+Using that the frobenius schur indicator is an additive invariant, we get
+</p>
+
+<div class="math-block">\begin{align*}
+\frac{1}{\vert G \vert} \sum_{g \in G} \chi_{v}(g^2) =&amp; \mathrm{dim}((S^2 V)^G) - \mathrm{dim}((\Lambda^2 V)^G) \\
+=&amp; \mathrm{FS}(V)
+\end{align*}</div>
+
+<p>
+So
+</p>
+
+<div class="math-block">\begin{align*}
+\frac{1}{\vert G \vert} \sum_{g \in G} \chi_{\mathbb{C}[G]}(g^2) = \sum_{V \textrm{ simple}} \mathrm{dim}(V) \mathrm{FS}(V) 
+\end{align*}</div>
+
+<p>
+todo
+:
+</p>
+
+</div>
+</body>
+</html>

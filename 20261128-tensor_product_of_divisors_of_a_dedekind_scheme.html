@@ -8,16 +8,93 @@
 <meta name="generator" content="zk2html" />
 <link rel="stylesheet" type="text/css" href="stylesheet.css" />
 <script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 </head>
 <body>
 <div id="content" class="content">
 <span id="ID-fb8223b0-dcf3-46fd-b1a9-80ac0794a595"></span><h1 class="title">tensor product of divisors of a dedekind scheme</h1>
 
 <h2 id="proposition">Proposition</h2>
+<p>
+Let $X$ be a <a href="20260809-dedekind_scheme.html#ID-5f199cc6-06f4-49bb-ad2b-6487a0354f1e">dedekind scheme</a> and $D,D' \in \mathrm{Div}(X)$.
+Then
+</p>
 
+<div class="math-block">\begin{align*}
+\mathcal{O}_{X}(D) \otimes_{\mathcal{O}_{X}} \mathcal{O}_{X}(D') \cong \mathcal{O}_{X}(D + D')
+\end{align*}</div>
 
 <h2 id="proof">Proof</h2>
+<p>
+Moreover, there exists a map of presheaves given by
+</p>
 
+<div class="math-block">\begin{align*}
+\mathcal{O}_{X}(D) \otimes_{X} \mathcal{O}_{X}(D') \rightarrow&amp; \mathcal{O}_{X}(D + D') \\
+f \otimes g \mapsto&amp; f \cdot g
+\end{align*}</div>
+<p>
+which is well-defined:
+In fact, for $f$ with $\nu_{x}(f) \geq - D(x)$ and $g$ with $\nu_{x}(g) \geq -D'(x)$ we get
+</p>
+
+<div class="math-block">\begin{align*}
+\nu_{x}(f \cdot g) =&amp; \nu_{x}(f) + \nu_x(g) \\
+\geq&amp; -D(x) + -D'(x)
+\end{align*}</div>
+
+<p>
+Then we have the descrpition of stalks given by $\mathcal{O}_{X}(D)_x = \{f \in K(X) \vert \nu_{x}(f) \geq -D(x)\}$.
+Moreover, the <a href="20261124-stalk_functor_from_sheaves_of_modules_is_symmetric_monoidal.html#ID-0a599adc-3301-4536-a149-5954abdb16cc">stalk functor from sheaves of modules is symmetric monoidal</a>, so this map becomes
+</p>
+
+<div class="math-block">\begin{align*}
+(\mathcal{O}_{X}(D) \otimes_{\mathcal{O}_{X}} \mathcal{O}_{X}(D'))_x \cong \mathcal{O}_{X,x}(D) \otimes_{\mathcal{O}_{X,x}} \mathcal{O}_{X,x}(D') \rightarrow \mathcal{O}_{X,x}(D + D')
+\end{align*}</div>
+
+<p>
+It remains to show that this map is an <a href="20220817230532-isomorphismus_kategorientheorie.html#ID-8f539991-82c2-4cb3-a303-965a60282db5">isomorphism</a>.
+</p>
 
 </div>
 </body>
