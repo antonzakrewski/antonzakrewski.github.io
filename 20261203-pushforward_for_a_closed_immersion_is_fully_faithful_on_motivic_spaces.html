@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>pushforward for a closed immersion is fully faithful on motivic spaces</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-54d687a4-804a-48a4-9ae2-bfcac950c24f"></span><h1 class="title">pushforward for a closed immersion is fully faithful on motivic spaces</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $\iota: Z \rightarrow X$ be a <a href="20260714-closed_immersion_of_algebraic_functors.html#ID-4b057a1d-bcee-4370-ac04-155495eb236a">closed immersion</a>
+Then $\iota_*: H(Z) \rightarrow H(S)$ is <a href="20240701-fully_faithful_functor_between_infinity_categories.html#ID-bb0d3e0e-92a5-4687-999c-a99d4043ea38">fully faithful</a>
+</p>
+
+<h2 id="proof">Proof</h2>
+
+<p>
+Let $j^*(\mathcal{F}) = *$
+we have a pushout square
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/68cd6607eeba6669935b.svg" class="org-svg" alt="diagram" /></span></div>
+
+<p>
+which shows that the <a href="20241109-infinity_unit_transformation.html#ID-2938f9f8-5823-47ef-b80a-c23e2dd61aea">unit</a> $\mathcal{F} \rightarrow \iota_* \iota^*(\mathcal{F})$
+</p>
+
+
+<p>
+We have $j^* \iota_* = *$ (it is precomposition with $j^* j_{\sharp} = \emptyset: \mathrm{Sm}_{U} \rightarrow \mathrm{Sm}_{Z}$.
+</p>
+
+<p>
+To show that $\iota_*$ is <a href="20240701-fully_faithful_functor_between_infinity_categories.html#ID-bb0d3e0e-92a5-4687-999c-a99d4043ea38">fully faithful</a> we proceed to show that $\iota^* \iota_* \Rightarrow \mathrm{id}$ is an isomorphism.
+So consider the square
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/f9af3cbaee7fd9365ea0.svg" class="org-svg" alt="diagram" /></span></div>
+<p>
+two out of three shows that $\iota_*((\mathrm{counit)$ is an isomorphism.
+</p>
+
+<p>
+we have a pushout square
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/0307262f48f50e47a66b.svg" class="org-svg" alt="diagram" /></span></div>
+
+
+<p>
+the unit is an isomomrphism, $\iota_*(counit)$ is an isomorphsm
+</p>
+
+
+<p>
+Now it remains to show that $\iota_*: H(Z) \rightarrow H(S)$ is conservative.
+</p>
+
+<p>
+So let $\mathcal{F} \rightarrow \mathcal{G}$ be in $H(Z)$, such that $\iota_*(f)$ is an <a href="20240422-equivalence_in_a_quasi_category.html#ID-2ee106db-9acf-4158-ab9c-f56a41e2312b">equivalence</a>
+</p>
+
+
+<p>
+This follows from the &lt;lifting theorem&gt; shows that for $Z \subseteq S$ and any smooth affine scheme $Z \times_{S} S'$ scheme$V$, there exists a smooth affine $S'$ scheme $\widehat{V}$ such that $\widehat{V} \times_{S} Z = V$.
+(cf. <a href="20261104-lifting_smooth_schemes.html#ID-46025498-692a-418b-b6df-785ce746b7d8">lifting smooth affine schemes along closed immersions</a>).
+</p>
+
+
+<p>
+For any $X \in \mathrm{Sm}_{Z}$, take an open covering $(V_i \subseteq X)$ by such $V$.
+</p>
+
+<p>
+each intersection $V_{i_1} \cap ... \cap V_{i_n}$ lifts to $\mathrm{Sm}_{S}$.
+</p>
+
+<p>
+Then $\mathcal{F}(X)$ is the limit
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/38bfd82de5fc0abc772f.svg" class="org-svg" alt="diagram" /></span></div>
+
+<p>
+For any $\widehat{V}_i$ lift of $V_}$, we have
+</p>
+
+<div class="math-block">\begin{align*}
+\mathcal{F}(V_i) = \mathcal{F}(\iota^*(\widehat{V}_i) = (\iota_* \mathcal{F})(\widehat{V}_i)
+\end{align*}</div>
+
+
+
+
+
+</div>
+</body>
+</html>

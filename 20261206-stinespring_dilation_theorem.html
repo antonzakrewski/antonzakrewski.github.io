@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>stinespring dilation theorem</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-dbfe3d90-6a5e-4918-b0e3-69eb4649d8d7"></span><h1 class="title">stinespring dilation theorem</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $A,B$ be unital <a href="20261022-c_star_algebra.html#ID-6d7e5583-c3c1-4165-b589-78e1d42c0420">C star algebras</a> and $\varphi: A \rightarrow B$ be a unital <a href="20261130-completely_positive_map_between_c_star_algebras.html#ID-f3ce8604-262f-4d09-9bbf-578c019c78bd">completely positive</a> map.
+Let A \circedot B$ be the algebraic tensor product.
+</p>
+
+<p>
+Define
+</p>
+
+<div class="math-block">\begin{align*}
+\langle a \otimes b, c \otimes d\rangle_{B} \coloneqq b^* \varphi(a^* c) d
+\end{align*}</div>
+<p>
+and extend it sesquilinearly.
+</p>
+
+<p>
+We claim that it is a positive-semidefinite \(B\)-valued inner product.
+Let $\| \cdot \|_{B}$ be the seminorm and let $\mathcal{N}_{\| \cdot \|_{B}}$ be the fiber of $\| \|_{B} \colon A \circedot B \rightarrow \mathbb{C}$.
+</p>
+
+<p>
+Then let $E_{\varphi}$ be the completion of the corresponding norm.
+</p>
+
+<p>
+Let
+</p>
+
+<div class="math-block">\begin{align*}
+\pi_{\varphi}: A \rightarrow \mathcal{L}(\mathcal{E}_{\varphi})
+\pi_{\varphi}(x)[a \otimes b] = [x a \otimes b]
+\end{align*}</div>
+
+<p>
+Let also
+</p>
+
+<div class="math-block">\begin{align*}
+V: B \rightarrow E_{\varphi} \\
+b \mapsto [1 \otimes 1] \cdot b \\
+V^*: E_{\varphi} \rightarrow B \\
+\eta \mapsto \langle [1 \otimes 1], \eta\rangle_{B}
+\end{align*}</div>
+<p>
+We claim that $V$ and $V^*$ are adjointable isometries.
+</p>
+
+<p>
+Furthermore,
+</p>
+
+<div class="math-block">\begin{align*}
+\varphi(x) = V^*(\phi_{\varphi}) V
+\end{align*}</div>
+
+<h2 id="proof">Proof</h2>
+
+<h3 id="positive-semidefinite">positive semidefinite</h3>
+
+<h4 id="b-linear">B-linear</h4>
+
+<div class="math-block">\begin{align*}
+\langle a \otimes b, c \otimes d \cdot b'\rangle =&amp; b^* \varphi(a^* c) d \cdot b' \\
+=&amp; \langle a \otimes b, c \otimes d \rangle b'
+\end{align*}</div>
+
+<h4 id="additive">additive</h4>
+<p>
+by assumption
+</p>
+
+<h4 id="mathbbc-linear-in-the-second-variable">$\mathbb{C}$ linear in the second variable</h4>
+<p>
+follows as $B$ is a $\mathbb{C}$ algebra
+</p>
+
+<h4 id="b-hermitian">$B$-hermitian</h4>
+
+<div class="math-block">\begin{align*}
+\langle a \otimes b, c \otimes d\rangle =&amp; (d^* \cdot \varphi(a^* c)^* (b^*)^*)^* \\
+=&amp; (d^* \cdot \varphi(c^* a) b)^* \\
+=&amp; \langle c \otimes d, a \otimes b\rangle
+\end{align*}</div>
+
+<h4 id="positive">positive</h4>
+<p>
+Let $\sum_{i=1}^n a_i \otimes b_i$.
+Then
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/275df76aac7b5fa59254.svg" class="org-svg" alt="diagram" /></span></div>
+<p>
+is positive precisely iff $(\varphi(a_i^* a_j))_{i,j}$ is a positive matrix.
+</p>
+
+<p>
+But $\varphi$ is completely positive, so it suffices to show that $(a_i^* a_j)_{i,j}$ is a positive matrix.
+This is the case as $(a_i^* a_j) = \langle a_i,a_j\rangle$ in the \(A\)-hilbert space $A$.
+</p>
+
+<h3 id="remark">Remark</h3>
+<p>
+observe that $a \otimes b$ is a generating set in $A \circetimes B$ and hence the span is dense in $\mathrm{compl}(A \circetimes B)$
+Moreover, we claim that $a \otimes b = 1 \otimes \varphi(a) \cdot b$:
+In fact
+</p>
+
+<div class="math-block">\begin{align*}
+\langle a \otimes b, c \otimes d\rangle = b^* \varphi(a^* c) d \\
+=&amp; b^* \varphi(a)^* \varphi(1 \cdot c) d \\
+=&amp; \langle 1 \otimes (\varphi(a) \cdot b), c \otimes d\rangle
+\end{align*}</div>
+<p>
+which shows this on a span-dense set, hence for all of $E_{\varphi}$.
+</p>
+
+<h3 id="unital-star-homomorphism">unital star homomorphism</h3>
+<p>
+We need to show that this map is well-defined, i.e. $\pi_{\varphi}(x)$ is bounded for all $x$:
+Under the previous remark, $\pi_{\varphi}(x)$ is also given by right multiplication with $\varphi(x)$ and the map $- \cdot \varphi(x)$ is continuous for a right \(B\)-module.
+</p>
+
+<p>
+Observe that this map is additive and multiplicative.
+So it remains to show that it is a star homomorphism:
+we check this on the span dense set consisting of $a \otimes b$:
+</p>
+
+<div class="math-block">\begin{align*}
+\langle \pi_{\varphi}(x)[a \otimes b], c \otimes d\rangle_{B} =&amp; b^* \varphi((x \cdot a)^* c) d \\
+=&amp; b^* \varphi(a^* x^* c) d \\
+=&amp; \langle a \otimes b, x^* c \otimes d\rangle \\
+=&amp; \langle a \otimes b, \pi_{\varphi}(x^*) c \otimes d\rangle \\
+\end{align*}</div>
+<p>
+which shows $\pi_{\varphi}(x)[a \otimes b] = \pi_{\varphi}(x^*)$.
+</p>
+
+<h3 id="adjointable-isomorphism">adjointable isomorphism</h3>
+<p>
+Observe that both maps are well-defined.
+Then we can compute
+</p>
+
+<div class="math-block">\begin{align*}
+\| V(b) \|_{E_{\varphi}} =&amp; \sqrt{\langle 1 \otimes V(b), 1 \otimes V(b) \rangle} \\
+=&amp; \sqrt{\| V(b) \cdot \varphi(1) \cdot V(b)^* \|_{B}} \\
+=&amp; \sqrt{\| V(b) \|_{B}}
+\end{align*}</div>
+<p>
+which shows that $V$ is an isometry.
+</p>
+
+<p>
+Moreover,
+</p>
+
+<div class="math-block">\begin{align*}
+V(V^*(a \otimes b)) =&amp; (1 \otimes 1) (1 \otimes \varphi(a) \cdot b) \\
+=&amp; (1 \otimes \varphi(a) b) \\
+=&amp; (a \otimes b)
+\end{align*}</div>
+<p>
+and
+</p>
+
+<div class="math-block">\begin{align*}
+V^*(V(b)) =&amp; \langle 1 \otimes 1, 1 \otimes b\rangle \\
+=&amp; b
+\end{align*}</div>
+<p>
+shows that $V$ and $V^*$ are inverse to each other (on a span dense subset).
+</p>
+
+<p>
+Moreover, for $a \otimes b$ and $b'$ we can compute
+</p>
+
+<div class="math-block">\begin{align*}
+\langle V(b'), a \otimes b\rangle =&amp; \langle 1 \otimes b', a \otimes b\rangle \\
+=&amp; (b')^* \varphi(a) b \\
+=&amp; (b')^* \cdot V^*(a \otimes b) \\
+=&amp; \langle b', V^*(a \otimes B)\rangle_{B}
+\end{align*}</div>
+
+
+<h3 id="compression">compression</h3>
+<p>
+We compute
+</p>
+
+<div class="math-block">\begin{align*}
+ (V^* \pi_{\varphi}(x) V)(1) =&amp; V^* \pi_{\varphi}(x) 1 \otimes 1 \\
+=&amp; V^* (x \otimes 1) \\
+=&amp; \langle 1 \otimes 1, x \otimes 1\rangle \\
+=&amp; \varphi(x)
+\end{align*}</div>
+
+
+<h3 id="discuss-the-necessary-modification">discuss the necessary modification</h3>
+<p>
+One can always pass to the unitalization.
+</p>
+
+<p>
+presumably one can also compute using approximate units if $\varphi$ preserves them.
+</p>
+
+</div>
+</body>
+</html>

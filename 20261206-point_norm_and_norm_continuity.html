@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>point norm and norm continuity</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-7ecd6d08-40d3-4beb-9f6b-18f417b203d2"></span><h1 class="title">point norm and norm continuity</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $W$ be a compact metric spaec and $A,B$ <a href="20261022-c_star_algebra.html#ID-6d7e5583-c3c1-4165-b589-78e1d42c0420">C star algebras</a>
+Then consider the <a href="20220817230532-isomorphismus_kategorientheorie.html#ID-8f539991-82c2-4cb3-a303-965a60282db5">isomorphism</a>
+</p>
+
+<div class="math-block">\begin{align*}
+C(W, \mathrm{Hom}(A,B)) \cong \mathrm{Hom}(A, C(W,B))
+\end{align*}</div>
+
+<p>
+Here $\mathrm{Hom}(A,B)$ is equipped with the <a href="20261203-point_norm_topology_on_hom_sets.html#ID-cb897351-2d54-4232-9017-d0cac76fee19">point norm topology</a>.
+</p>
+
+<p>
+Let $W$  be <a href="20230412003456-compact_set.html#ID-d09ae6d2-2b5c-41c1-a54d-3259d3e2f0f0">compact</a> and <a href="20221002152033-metrisierbarer_topologischer_raum.html#ID-1efd811d-97cd-4201-a254-1cb23e32d10a">metrizable</a>, <a href="20220306182550-o_b_d_a.html#ID-e58125c9-5f34-4043-bf52-23ecb4c20f2e">w.l.o.g.</a> even a <a href="20220716173517-metrik.html#ID-0aa21afc-5f24-4618-a61e-e5ebf2e9640c">metric</a> space .
+Then an element $\psi(-,-) \in \mathrm{Hom}(A, C(W,B))$ lies in $C(W, (\mathrm{Hom}(A,B), \| \cdot \|)$ <a href="20221208111336-g_d_w.html#ID-a1245369-4879-458c-aec3-e2905bfa6306">if and only if</a> the family $\psi(a,-)$ is an <a href="20260421-equicontinuous_collection_of_maps.html#ID-120d7ac9-ca1d-4ea6-b965-07f4c136b02f">equicontinuous</a> collection for $a \in B_1(0) \subseteq A$.
+</p>
+
+<p>
+In particular, it is in general a strict subset.
+</p>
+
+<h2 id="proof">Proof</h2>
+
+
+<h3 id="equicontinuous">equicontinuous</h3>
+<p>
+Let $\psi: W \rightarrow \mathrm{Hom}(A,B)$ be a set theoretic map
+<a href="20230509170507-tfae.html#ID-d57bdf4a-ea91-4793-bfd9-931877d57b57">TFAE</a>:
+</p>
+<ol>
+<li>$\psi: W \rightarrow \mathrm{Hom}(A,B)$ is continuuos for the operator topology</li>
+
+<li>$\psi$ is equicontinuous ($W$ is compact).</li>
+
+<li>for all $\varepsilon &gt; 0$, there exists a $\delta$ such that $\vert w - w' \vert &lt; \delta \Rightarrow \| \psi(-,w) - \psi(-,w') \| \leq \varepsilon$</li>
+
+<li>for all $\varepsilon &gt; 0$, there exists a $\delta$ such that for all $a \in B_1(0)$, $\vert w - w' \vert &lt; \delta \Rightarrow \| \psi(a,w) - \psi(a,w') \| \leq \varepsilon$</li>
+
+<li>$\psi(a,-)$ is an equicontinuous collection.   </li>
+</ol>
+<h3 id="in-particular">in particular</h3>
+<p>
+Let $W = \{\frac{1}{n} \vert n \in \mathbb{N}\} \cup \{0\} \subseteq [0,1]$ be the convergent sequence classifier space.
+It is a compact metric space (it is compact since for any sequence $a_n$, if $\mathrm{inf}(a_n) = 0$, then it has a convergent subsequence to $0$, else it is contained in a finite set).
+</p>
+
+<p>
+This reduces the question to finding a sequence $f_n \in \mathrm{Hom}(A,B)$ which converges in the point norm topology, but not in the operator norm.
+</p>
+
+<p>
+So consider $\mathrm{Hom}(\coprod_{n \in \mathbb{N}} \mathbb{C}, \mathbb{C}) \cong \prod_{n \in \mathbb{N}} \{0,1\}$.
+Let $\chi_{[n,\infty]}$ be a sequence in $\mathrm{Hom}(\coprod_{n \in \mathbb{N}} \mathbb{C}, \mathbb{C})$.
+Then it does converge in the point norm topology to $0$ but not in the operator norm.
+For the first, it suffices to check this on a $\mathbb{C}$ linear generating set, since addition and multiplication in $\mathbb{C}$ is continuous.
+Here it converges pointwise.
+</p>
+
+<p>
+But for the operator norm, we have $\| \chi_{[n,\infty)}(n+1) - 0 \| = 1$ which shows that $\| \chi_{[n,\infty)} - 0 \| \geq 1$ for all $n \in \mathbb{N}$.
+</p>
+
+</div>
+</body>
+</html>

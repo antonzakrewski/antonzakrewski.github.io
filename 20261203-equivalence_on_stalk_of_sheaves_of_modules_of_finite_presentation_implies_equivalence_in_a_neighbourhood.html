@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>equivalence on stalk of sheaves of modules of finite presentation implies equivalence in a neighbourhood</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-b806b162-190e-45bb-8e95-ca2295b4f7d1"></span><h1 class="title">equivalence on stalk of sheaves of modules of finite presentation implies equivalence in a neighbourhood</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $\mathcal{F}, \mathcal{G}$ be <a href="20230912-sheaf_of_a_module_over_a_ringed_space.html#ID-24b6084d-cd1d-469c-a1d8-a03fdda3bb7a">sheaf of modules</a>  of <a href="20261203-sheaf_of_modules_of_finite_presentation.html#ID-695b95f0-89e8-42d2-a6a6-d0a4b21508ac">finite presentation</a>.
+Suppose there exists an <a href="20220817230532-isomorphismus_kategorientheorie.html#ID-8f539991-82c2-4cb3-a303-965a60282db5">isomorphism</a> $\mathcal{F}_{x} \cong \mathcal{G}_{x}$ for some $x \in X$.
+Then there exists a <a href="20221002201955-umgebung_topologie.html#ID-9c77942e-5bf5-407a-b958-6f1c7651c1ec">neighborhood</a> $U$ of $x$ and an <a href="20220817230532-isomorphismus_kategorientheorie.html#ID-8f539991-82c2-4cb3-a303-965a60282db5">isomorphism</a> $\mathcal{F}_{\vert U} \cong \mathcal{G}_{U}$.
+</p>
+
+<h2 id="proof">Proof</h2>
+<p>
+Let $f_x: \mathcal{F}_{x} \cong \mathcal{G}_{x}$ be an <a href="20220817230532-isomorphismus_kategorientheorie.html#ID-8f539991-82c2-4cb3-a303-965a60282db5">isomorphism</a> with inverse $g_x$, so in particular an element in $\mathrm{Hom}_{\mathcal{O}_{X,x}}(\mathcal{F}_{x}, \mathcal{G}_{x})$ and $\mathrm{Hom}_{\mathcal{O}_{X,x}}(\mathcal{G}_{x}, \mathcal{F}_{x})$.
+Then <a href="20261203-stalk_functor_is_closed_on_sheaves_of_modules_of_finite_presentation.html#ID-7e57c4d7-7921-4a64-b8bf-c8453fdb8255">stalk functor is closed on sheaves of modules of finite presentation</a> shows
+</p>
+
+<div class="math-block">\begin{align*}
+\mathrm{Hom}_{\mathcal{O}_{X,x}}(\mathcal{F}_{x}, \mathcal{G}_{x}) \cong&amp; \mathcal{H}\mathrm{om}_{\mathcal{O}_{X}}(\mathcal{F}, \mathcal{G})_{x} \\
+\mathrm{Hom}_{\mathcal{O}_{X,x}}(\mathcal{G}_{x}, \mathcal{F}_{x}) \cong&amp; \mathcal{H}\mathrm{om}_{\mathcal{O}_{X}}(\mathcal{G}, \mathcal{F})_{x}
+\end{align*}</div>
+<p>
+natural in the second variable.
+</p>
+
+<p>
+Let $f: \mathcal{F}_{\vert U_1} \rightarrow \mathcal{G}_{\vert U_1}$ and $g: \mathcal{G}_{\vert U_2} \rightarrow \mathcal{G}_{\vert U_2}$ represent the maps on neighhbourhoods of $x$.
+Then we claim that there exist neighbourhoods $U_1',U_2'$ such that $g_{\vert U_1} \circ f_{\vert U_1} = \mathrm{id}$ and $g_{\vert U_2} \circ f_{\vert U_2} = \mathrm{id}$, which shows that $g$ and $f$ are inverse when restricted to $U \coloneqq U_1 \cap U_2$
+</p>
+
+<p>
+Here we use that the isomorphism is natural with respect to morphisms, so we have
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/8e2b4d07240d06c93565.svg" class="org-svg" alt="diagram" /></span></div>
+
+<p>
+Hence $(g_x \circ f_x) = (g \circ f)_x$ is equal to the identity in the stalk, hence it is equal on some open neighbourhood $U_1'$ of $x$.
+</p>
+
+<p>
+A similar argument shows $(f \circ g)_{U_2'} = \mathrm{id}$ for some neighbourhood $U_2'$.
+</p>
+
+<h2 id="remark">Remark</h2>
+<ul>
+<li><a href="20261204-equivalence_on_stalk_of_sheaves_of_modules_for_a_finite_presentation_implies_split_mono.html#ID-5bcd02d9-b1b4-4aef-8ee2-4ff7bb1a2c5b">equivalence on stalk of sheaves of modules for a finite presentation implies split mono</a> </li>
+</ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>frobenius divisibility</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-14f94f6d-3b12-429d-bab6-8ada094671f1"></span><h1 class="title">frobenius divisibility</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $G$ be a <a href="20211227215929-endliche_menge.html#ID-53523a13-c374-4332-a2d9-c49f03558e4d">finite</a> <a href="20220723085230-gruppe_mathe.html#ID-b6023bc8-458a-44e4-982a-6623378f4b4f">group</a> and $V$ a <a href="20211227215929-endliche_menge.html#ID-53523a13-c374-4332-a2d9-c49f03558e4d">finite</a> dimesnional <a href="20261013-irreducible_representation_of_an_algebra.html#ID-d63374c8-6c64-4ee3-bc2b-bd75c8272d12">simple representation</a> over $\mathbb{C}$.
+Then $\mathrm{dim}(V) \mid \vert G \vert$.
+</p>
+
+<h2 id="proof">Proof</h2>
+<p>
+Let $C_1,...,c_n$ be the conjugacy classes of $G$ and fix representatives $g_{c_n},...,g_{c_n}$.
+We define $\lambda_i = \chi_{V}(g_{c_i}) \cdot \frac{\vert C_i \vert}{\mathrm{dim}(V)}$.
+Then these elements are algebraic integers (cf. <a href="20261202-scalad_character_is_an_algebraic_integer.html#ID-262a16e3-639c-42ff-a212-ee91404ba96c">scalad character is an algebraic integer</a>)
+</p>
+
+<p>
+Consider $\sum_{i} \lambda_i \overline{\chi_{V}(g_{c_i}}}$ which lies in $\mathbb{A}$, since
+</p>
+<ol>
+<li>$\lambda_i$ and \chi_{V}(g_{c_i})$ are algebraic integers, since \lambda_i$ and $\overline{\chi_V}(g_{c_i})}$ are (the latter is the complex conjugate of a root of unity)</li>
+
+<li>so the product $\lambda_i \cdot \chi_{V}(g_{c_i})$ is</li>
+
+<li>so the sum is in $\mathbb{A}$ </li>
+</ol>
+<p>
+So unwinding the sums we can compute
+</p>
+
+<div class="math-block">\begin{align*}
+\sum_i \lambda_i \overline{\chi_{V}(g_{c_i})} =&amp; \sum_{i} \frac{\vert C_i \vert \chi_{V}(g_{c_i}) \overline{\chi_{V}(g_{c_i})}}{\mathrm{dim}(V)} \\
+=&amp; \sum_{g \in G} \frac{\chi_{V}(g) \overline{\chi_{V}(g)}}{\mathrm{dim}(V)} \\
+=&amp; \frac{\vert G \vert \langle \chi_{V}, \chi_{V}\rangle}{ \mathrm{dim}(V)} \\
+=&amp; \frac{\vert G \vert}{\mathrm{dim}(V)}
+\end{align*}</div>
+<p>
+is an algebraic integer.
+</p>
+
+<p>
+But it is also evidently a rational number, hence an integer (cf. <a href="20261202-intersection_of_algebraic_integers_and_rationals.html#ID-023daf32-18c6-482e-9db9-ba8ac6f89e4a">intersection of algebraic integers and rationals</a>).
+This implies that $\mathrm{dim}(V) \mid \vert G \vert$.
+</p>
+
+
+
+
+
+</div>
+</body>
+</html>

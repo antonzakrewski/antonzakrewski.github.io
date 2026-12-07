@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>stalk functor is closed on sheaves of modules of finite presentation</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-7e57c4d7-7921-4a64-b8bf-c8453fdb8255"></span><h1 class="title">stalk functor is closed on sheaves of modules of finite presentation</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+The <a href="20240210-stalk_functor.html#ID-103941f0-7964-4783-9076-7842c872e2d2">stalk functor</a> is a <span class="broken-link" title="unresolved id:f84751cf-0f76-4471-bfbc-c41a8d05ea46ü">closed monoidal functor</span> for <a href="20261203-sheaf_of_modules_of_finite_presentation.html#ID-695b95f0-89e8-42d2-a6a6-d0a4b21508ac">sheaves of finite presentation</a>.
+</p>
+
+<p>
+More explicitly, for $\mathcal{F}, \mathcal{G} \in \mathrm{Mod}_{\mathcal{O}_{X}}$, where $\mathcal{F}$ is of finite presentaiton, then
+</p>
+
+<div class="math-block">\begin{align*}
+\mathcal{H}om_{\mathcal{O}_{X}}(\mathcal{F}, \mathcal{G})_{x} \xrightarrow{\simeq} \mathrm{Hom}_{\mathcal{O}_{X,x}}(\mathcal{F}_{x}, \mathcal{G}_x)
+\end{align*}</div>
+
+<h2 id="proof">Proof</h2>
+<p>
+Observe that there exists a canonical map $(\mathcal{H}\mathrm{om}_{\mathcal{O}_{X}}(\mathcal{F}, \mathcal{G}))_{x} \rightarrow \mathrm{Hom}_{\mathcal{O}_{X,x}}(\mathcal{F}_{x}, \mathcal{G}_{x})$.
+Let
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/18f0ac738b83d27403e6.svg" class="org-svg" alt="diagram" /></span></div>
+<p>
+be the respective <a href="20241022-cofiber_of_an_infinity_morphis3.html#ID-c9321dad-6e04-418b-a0a5-ad8546205938">cofiber</a> sequences, where the second follows as taking stalks is exact.
+Then - since $\mathcal{H}\mathrm{om}_{\mathcal{O}_{X}}(-, \mathcal{G})_x$ and $\mathrm{Hom}_{\mathcal{O}_{X,x}}(-, \mathcal{G}_x)$ preserve fiber sequences (composition of a limit preserving functor with an excat functor) - we get <a href="20241022-fiber_of_an_infinity_morphism.html#ID-315c0bce-7cf8-468b-9149-1e254debcf95">fiber</a> sequences
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/9a47002cc0c0966b7285.svg" class="org-svg" alt="diagram" /></span></div>
+
+<p>
+Here it suffices to show that the middle and right vertical maps are <a href="20220817230532-isomorphismus_kategorientheorie.html#ID-8f539991-82c2-4cb3-a303-965a60282db5">isomorphism</a>, because then the map on the fibers will also be an isomorphism.
+</p>
+
+<p>
+But this follows as we can identify the map
+</p>
+
+<div class="math-block">\begin{align*}
+(\mathcal{H} \mathrm{om}_{\mathcal{O}_X}(\mathcal{O}_{X}^m, \mathcal{G})_x \simeq&amp; (\prod_{i=1}^m \mathcal{H} \mathrm{om}_{\mathcal{O}_X}(\mathcal{O}_{X}, \mathcal{G})_x \\
+\simeq&amp; \prod_{i=1}^m (\mathcal{H} \mathrm{om}_{\mathcal{O}_X}(\mathcal{O}_{X}, \mathcal{G})_x \\
+\simeq&amp; \prod_{i=1}^m \mathcal{G}_x \\
+\simeq&amp; \prod_{i=1}^m \mathrm{Hom}_{\mathcal{O}_{X,x}}(\mathcal{O}_{X,x}, \mathcal{G}_x) \\
+\simeq&amp;  \mathrm{Hom}_{\mathcal{O}_{X,x}}(\mathcal{O}_{X,x}^m, \mathcal{G}_x) 
+\end{align*}</div>
+<p>
+where we use that
+</p>
+<ol>
+<li><a href="20240715-internal_hom_out_of_the_tensor_unit_as_object.html#ID-1aeb38c8-1968-449c-9345-80891cb72cac">internal hom out of the tensor unit as object</a> </li>
+
+<li><a href="20260806-stalk_functor_is_left_exact.html#ID-3c817afa-e0ac-4eaa-8f0b-a2ee89a30cee">stalk functor is left exact</a>     </li>
+</ol>
+</div>
+</body>
+</html>

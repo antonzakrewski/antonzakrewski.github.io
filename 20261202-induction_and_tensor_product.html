@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>induction and tensor product</title>
+<meta name="author" content="Anton Zakrewski" />
+<meta name="generator" content="zk2html" />
+<link rel="stylesheet" type="text/css" href="stylesheet.css" />
+<script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zk-theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+<script>
+  window.MathJax = {
+    loader: {
+      load: ['[tex]/mathtools']
+    },
+    tex: {
+      packages: {'[+]': ['mathtools']},
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em',
+      macros: {
+        mathbbm: ['{\\mathbb{#1}}', 1],
+        mathds: ['{\\mathbb{#1}}', 1]
+      }
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<span id="ID-33ab447c-a3f5-4941-beda-263634423505"></span><h1 class="title">induction and tensor product</h1>
+
+<h2 id="proposition">Proposition</h2>
+<p>
+Let $G$ be a <a href="20211227215929-endliche_menge.html#ID-53523a13-c374-4332-a2d9-c49f03558e4d">finite</a> <a href="20220723085230-gruppe_mathe.html#ID-b6023bc8-458a-44e4-982a-6623378f4b4f">group</a> and $H \subseteq G$ a <a href="20220911122242-untergruppe.html#ID-ded4020a-b34f-4433-9d64-2afa33a552d8">subgroup</a>.
+Let $V$ be a representation of $H$ and $W$ be a representation of $G$.
+Then there exists an <a href="20220817230532-isomorphismus_kategorientheorie.html#ID-8f539991-82c2-4cb3-a303-965a60282db5">isomorphism</a>
+</p>
+
+<div class="math-block">\begin{align*}
+\mathrm{Ind}_{H}^{G}(V \otimes_{k} \mathrm{Res}_{H}^{G} W) \cong \mathrm{Ind}_{H}^{G}(V) \otimes_{k} W
+\end{align*}</div>
+<p>
+of $G$ representations .
+</p>
+
+<h2 id="proof">Proof</h2>
+<p>
+Recall that there exists a tensor $\otimes_{k}$ hom adjunction for \(G\)-representations, where $\mathrm{Hom}_{k}(-,-)$ is the usual hom with the action given by $(g \cdot f)(v) = g \cdot f(g^{-1} v)$.
+In particular, $\mathrm{Res}_{H}^{G}$ is a <a href="20261124-closed_monoidal_functor.html#ID-f84751cf-0f76-4471-bfbc-c41a8d05ea46">strong closed monoidal functor</a>, i.e. $\mathrm{Res}_{H}^{G} \mathrm{Hom}_{k}(V,W) = \mathrm{Hom}_{k}(\mathrm{Res}_{H}^{G} V, \mathrm{Res}_{H}^{G}(W))$.
+</p>
+
+<p>
+Then we can compute
+</p>
+
+<div class="math-block">\begin{align*}
+\mathrm{Hom}_{G}(\mathrm{Ind}_{H}^{G}(V \otimes_{k} \mathrm{Res}_{H}^{G} W), -) \cong&amp; \mathrm{Hom}_{G}(V \otimes_{k} \mathrm{Res}_{H}^{G} W, \mathrm{Res}_{H}^{G}(-)) \\
+\cong&amp; \mathrm{Hom}_{G}(V, \mathrm{Hom}_{k}(\mathrm{Res}_{H}^{G} W, \mathrm{Res}_{H}^{G}(-))) \\
+\cong&amp; \mathrm{Hom}_{G}(V, \mathrm{Res}_{H}^{G}(\mathrm{Hom}_{k}( W, -))) \\
+\cong&amp; \mathrm{Hom}_{G}(\mathrm{Ind}_{H}^{G}(V), \mathrm{Hom}_{k}( W, -)) \\
+\cong&amp; \mathrm{Hom}_{G}(\mathrm{Ind}_{H}^{G}(V) \otimes W, -)
+\end{align*}</div>
+
+</div>
+</body>
+</html>
