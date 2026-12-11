@@ -71,9 +71,100 @@ Here $j_{X} j^*(\mathcal{F}) \rightarrow U$ is the unique map correspondinng to 
 And $U \rightarrow \iota_*\iota^*(\mathcal{F})$ is the map corresponding to $\emptyset \cong \iota^*(U)  \rightarrow \iota^*(\mathcal{F})$.
 </p>
 
-
 <h2 id="proof">Proof</h2>
 
+<p>
+Observe that this statement is equivalent to saying that $ \mathcal{F} \coprod_{j_{\sharp} j^* \mathcal{F}} U \xrightarrow{\simeq}  \iota_* \iota^* \mathcal{F}$ is an equivalence.
+If $u: S' \hookrightarrow S$ is an open immersion, then $u^*$ commute with $j_{\sharp}, j^*, \iota^*, \iota_*$ by <a href="20261203-smooth_base_change_for_motivic_spaces.html#ID-5826487b-fe19-49c1-8762-a614f7ad5cc8">smooth base change for motivic spaces</a>.
+</p>
+
+<p>
+by <a href="20261209-nisnevich_cover_induces_jointly_conservative_functor.html#ID-587330ee-abd3-41a8-a79c-6400fe83a6a0">nisnevich cover induces jointly conservative functor on H(S)</a> we may <a href="20220306182550-o_b_d_a.html#ID-e58125c9-5f34-4043-bf52-23ecb4c20f2e">w.l.o.g.</a> assume that $S$ is <a href="20230826-affine_scheme.html#ID-db53fdff-23db-4578-95b6-9cc1e057c336">affine scheme</a>
+Here all four corners - i.e. $j_{\sharp} j^*(-), \iota_{*} \iota^*(-), \mathrm{const}_{\mathcal{U}}, \mathrm{const}_{\mathcal{F}}$ -  as functors $H(S) \rightarrow H(S)$ preserve  <a href="20241018-weakly_contractible_simplicial_set.html#ID-2902b340-ff8c-4755-a61d-1bf9e86695b0">weakly contractible</a> colimits (cf. todo, <a href="20260623-constant_colimit_over_a_weakly_contractible_category.html#ID-d0a773c7-1a26-4895-8ab9-2aac19c03636">constant colimit over a weakly contractible category</a>).
+</p>
+
+<p>
+So it suffices to prove this for any
+</p>
+
+<p>
+<a href="20220306182550-o_b_d_a.html#ID-e58125c9-5f34-4043-bf52-23ecb4c20f2e">w.l.o.g.</a> we may assume that $\mathcal{F} = \mathcal{L}_{\mathrm{mot}}$ for $X \in \mathrm{Sm}_{S}$ <a href="20230826-affine_scheme.html#ID-db53fdff-23db-4578-95b6-9cc1e057c336">affine</a>.
+</p>
+
+<p>
+Then $\iota^*(\mathcal{F}) = \mathcal{L}_{\mathrm{mot}}(X_{Z}), j^* \mathcal{F} = \mathcal{L}_{\mathrm{mot}}(X_{U})$.
+</p>
+
+
+
+<div class="equation-container"><pre class="render-failed">\begin{displaymath}
+\begin{tikzcd}
+\mathcal{L}_{\mathrm{mot}}(X) \coprod_{\mathcal{L}_{\mathrm{mot}}(X_{U})}^{H(S) U  \rar &amp; \iota_* \mathcal{L}_{\mathrm{mot}} X_{Z}
+X \coprod_{X_U}^{\mathrm{pre}} U \rar \uar &amp; \iota_* X_{Z} \uar \\
+\end{tikzcd}
+\end{displaymath}</pre></div>
+<p>
+Then the left vertical map is an motivic equivalence.
+</p>
+
+<p>
+Then both right corners are nisnevich sheaves, so in particular they map the empty scheme
+by the &lt;exactness of pushforwards&gt;,
+</p>
+
+
+<p>
+It suffices to show that $X \coprod_{X_{U} U \rightarrow \iota_*(X_{Z})$ is a motivic equivalence.
+</p>
+
+<p>
+Then we get a diagram - by writing implicitly $\iota_*(X_{Z})$ as colimit of representables $Y$ -
+</p>
+
+<div class="equation-container"><span class="equation"><img src="ltximg/19cd7cbfb38a9c23b8a1.svg" class="org-svg" alt="diagram" /></span></div>
+<p>
+where $h_{S}(X,t)$ is defined to be the pullback.
+</p>
+
+
+<p>
+we will show that $X \coprod_{X_U} U \rightarrow \iota_* X_Z$ is a motivic equivalence in $\mathcal{P}(\mathrm{Sch}_{S})$, where the restriction functor $\mathcal{P}(\mathrm{Sch}_{S}) \rightarrow \mathcal{P}(\mathrm{Sm}_{S})$ preserves motivic equivalences.
+</p>
+
+<p>
+(cf. <a href="20261209-restriction_functor_from_presheaves_on_schemes_to_preshaeves_on_smooth_schemes_preserves_motivic_equivalences.html#ID-138274c3-cb9a-4142-bd70-09216d420c3d">restriction functor from presheaves on schemes to preshaeves on smooth schemes preserves motivic equivalences</a>).
+</p>
+
+<p>
+Here $X \coprod_{X_U} U \rightarrow \iota_*(X_{Z})$ is the colimit of maps of the form $h_{S}(X,t) \rightarrow Y$, so it suffices to show that $h_{S}(X,t) \rightarrow Y$ is a motivic equivalence.
+</p>
+
+
+<p>
+Let $f: Y \rightarrow S$, then
+</p>
+
+<div class="math-block">\begin{align*}
+f_{\sharp} \colon \mathcal{P}(\mathrm{Sch}_{Y}) \rightarrow \mathcal{P}(\mathrm{Sch}_{S})
+\end{align*}</div>
+<p>
+preserves motivic equivalences.
+</p>
+
+<p>
+We claim that
+</p>
+
+<div class="equation-container"><pre class="render-failed">\begin{displaymath}
+\begin{tikzcd}
+h_{S}(X,t) \arrow[equal, ]{r}{} \dar &amp; f_{\sharp} h_{Y}(X_{Y}, t_Y) \da \\
+Y \rar &amp; f_{\sharp} Y
+\end{tikzcd}
+\end{displaymath}</pre></div>
+
+<p>
+<a href="20220306182550-o_b_d_a.html#ID-e58125c9-5f34-4043-bf52-23ecb4c20f2e">w.l.o.g.</a> we may assume that $Y = S$ and it suffices to show $\mathcal{L}_{\mathrm{mot}} h_{S}(X,t) = *$.
+</p>
 
 </div>
 </body>
